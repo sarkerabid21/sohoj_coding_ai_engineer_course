@@ -1,0 +1,99 @@
+{
+    "total_entries_scanned": 18,
+    "clean_entries_saved": 16,
+    "acronyms_protected_entries": 10,
+    "duplicate_keys_removed": [
+        "vaswani2017attention"
+    ],
+    "duplicate_titles_removed": [
+        {
+            "key": "duplicate_title_entry",
+            "title": "deep learning"
+        }
+    ],
+    "entries_with_missing_fields": [
+        {
+            "key": "touvron2023llama",
+            "missing": [
+                "doi"
+            ]
+        },
+        {
+            "key": "kingma2015adam",
+            "missing": [
+                "doi"
+            ]
+        },
+        {
+            "key": "openai2023gpt4",
+            "missing": [
+                "doi"
+            ]
+        },
+        {
+            "key": "ho2020ddpm",
+            "missing": [
+                "doi"
+            ]
+        },
+        {
+            "key": "redmon2016yolo",
+            "missing": [
+                "year"
+            ]
+        }
+    ],
+    "preprint_warnings": [
+        {
+            "key": "vaswani2017attention",
+            "reason": "arXiv preprint detected"
+        },
+        {
+            "key": "brown2020gpt3",
+            "reason": "arXiv preprint detected"
+        },
+        {
+            "key": "dosovitskiy2021vit",
+            "reason": "arXiv preprint detected"
+        },
+        {
+            "key": "radford2021clip",
+            "reason": "arXiv preprint detected"
+        },
+        {
+            "key": "touvron2023llama",
+            "reason": "arXiv preprint detected"
+        },
+        {
+            "key": "openai2023gpt4",
+            "reason": "arXiv preprint detected"
+        },
+        {
+            "key": "hu2022lora",
+            "reason": "arXiv preprint detected"
+        }
+    ],
+    "broken_citations_in_tex": [
+        "ghost_paper2026"
+    ],
+    "unused_entries_in_bib": [
+        "radford2021clip"
+    ],
+    "reviewer_analytics": {
+        "papers_with_valid_year": 15,
+        "oldest_year": 2012,
+        "newest_year": 2023,
+        "recent_5yr_count (2021-2026)": 5,
+        "recent_5yr_percentage (2021-2026)": "33.3%",
+        "venue_breakdown": {
+            "NeurIPS": 5,
+            "ICLR": 3,
+            "CVPR": 2,
+            "arXiv (Preprint)": 2,
+            "NAACL": 1,
+            "ICML": 1,
+            "Nature": 1,
+            "MICCAI": 1
+        }
+    }
+}

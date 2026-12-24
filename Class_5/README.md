@@ -4,7 +4,7 @@
 বাংলা visual revision notes | Code → Output → Reason
 
 > **Study method:** আগে code দেখে output predict করো। তারপর output মিলিয়ে array shape ও axis বুঝে নাও।  
-> Examples run with NumPy 2.3.5. Dataset-dependent outputs are identified separately.
+> Examples run with NumPy 2.3.5. All lab outputs were re-run using the four original class CSV files.
 
 ## Contents
 
@@ -633,7 +633,7 @@ print(m.ravel())
 ---
 
 ## 08. Dataset labs
-PDF-এর সাথে চারটি CSV উল্লেখ করা আছে, কিন্তু upload করা PDF-তে full student ও sales data নেই;  Original files working directory-তে upload করলে নিচের cells নিজের data-তে কাজ করবে। নিচের **PDF expected output** যাচাইকৃত code execution নয়।
+চারটি original CSV একই working directory-তে রাখো। Colab-এ Files panel থেকে upload করলে নিচের cells চলবে। সমস্ত lab ও practice output এই CSV থেকে execute করে যাচাই করা হয়েছে।
 | CSV | raw shape | columns |
 |---|---|---|
 | student_scores.csv | (8,4) | ID + Math, Python, Statistics |
@@ -643,7 +643,7 @@ PDF-এর সাথে চারটি CSV উল্লেখ করা আছ�
 
 ### Load CSV (p.25)
 skiprows=1 header বাদ দেয়, delimiter=',' কলাম আলাদা করে, dtype=int integer values, ndmin=2 অন্তত 2D।
-PDF expected shape (8,4), first two rows:
+Verified shape (8,4), first two rows:
 ```
 [[101 78 85 82]
  [102 92 88 95]]
@@ -652,19 +652,17 @@ PDF expected shape (8,4), first two rows:
 **Code**
 
 ```python
-if Path("student_scores.csv").exists():
-    student_data = np.loadtxt("student_scores.csv",
-                              delimiter=",", skiprows=1, dtype=int, ndmin=2)
-    print(student_data.shape)
-    print(student_data[:2])
-else:
-    print("Upload student_scores.csv to run this cell.")
+student_data = np.loadtxt("student_scores.csv", delimiter=",", skiprows=1, dtype=int, ndmin=2)
+print(student_data.shape)
+print(student_data[:2])
 ```
 
-**Output (original CSV needed)**
+**Output**
 
 ```text
-Upload student_scores.csv to run this cell.
+(8, 4)
+[[101  78  85  82]
+ [102  92  88  95]]
 ```
 
 ### Lab A: Student marks (p.26)
@@ -676,72 +674,87 @@ Upload student_scores.csv to run this cell.
 | ids[student_avg >= 80] | 1D filtered IDs |
 | student_avg.argmax() | index of max student average |
 
-PDF expected outputs: subject averages ≈ [78.75, 80.62, 81.38]; qualifying IDs [101,102,104,107,108]; top student 107.
+Verified outputs: subject averages ≈ [78.75, 80.62, 81.38]; qualifying IDs [101,102,104,107,108]; top student 107.
+
+| Student ID | Math | Python | Statistics | Average | Mean ≥ 80? |
+|---:|---:|---:|---:|---:|:---:|
+| 101 | 78 | 85 | 82 | 81.67 | ✅ |
+| 102 | 92 | 88 | 95 | 91.67 | ✅ |
+| 103 | 65 | 72 | 70 | 69.00 | ✗ |
+| 104 | 88 | 91 | 84 | 87.67 | ✅ |
+| 105 | 55 | 60 | 58 | 57.67 | ✗ |
+| 106 | 74 | 79 | 81 | 78.00 | ✗ |
+| 107 | 96 | 94 | 92 | 94.00 | ✅ |
+| 108 | 82 | 76 | 89 | 82.33 | ✅ |
 
 **Code**
 
 ```python
 subjects = np.array(["Math", "Python", "Statistics"])
-if Path("student_scores.csv").exists():
-    ids = student_data[:, 0]
-    scores = student_data[:, 1:]
-    subject_avg = scores.mean(axis=0)
-    student_avg = scores.mean(axis=1)
-    print(subject_avg)
-    print(ids[student_avg >= 80])
-    print(ids[student_avg.argmax()])
-else:
-    print("Student file needed for exact calculations.")
+ids = student_data[:, 0]
+scores = student_data[:, 1:]
+subject_avg = scores.mean(axis=0)
+student_avg = scores.mean(axis=1)
+print(subject_avg)
+print(ids[student_avg >= 80])
+print(ids[student_avg.argmax()])
 ```
 
-**Output (original CSV needed)**
+**Output**
 
 ```text
-Student file needed for exact calculations.
+[78.75  80.625 81.375]
+[101 102 104 107 108]
+107
 ```
 
 ### Lab B: Sales revenue (p.27)
 `units (7,4) * prices (4,) → revenue (7,4)`  
 প্রতিটি day-তে প্রতিটি product-এর units × একই unit price। axis=1 → daily totals; axis=0 → product totals; no axis → weekly total।
 
-PDF expected daily totals: [1830,2220,1815,2550,3100,1920,2580] BDT; product totals [8400,2325,2840,2450]; weekly 16015।
+Verified daily totals: [1830,2220,1815,2550,3100,1920,2580] BDT; product totals [8400,2325,2840,2450]; weekly 16015।
+
+| Day | Notebook | Pen | Marker | Folder | Daily revenue (BDT) |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 960 | 300 | 320 | 250 | **1830** |
+| 2 | 1200 | 270 | 400 | 350 | **2220** |
+| 3 | 800 | 375 | 240 | 400 | **1815** |
+| 4 | 1440 | 330 | 480 | 300 | **2550** |
+| 5 | 1600 | 450 | 600 | 450 | **3100** |
+| 6 | 1120 | 240 | 360 | 200 | **1920** |
+| 7 | 1280 | 360 | 440 | 500 | **2580** |
+
+প্রথম row: 12×80 + 20×15 + 8×40 + 5×50 = 1,830 BDT।
 
 **Code**
 
 ```python
-if Path("daily_sales.csv").exists() and Path("product_prices.csv").exists():
-    sales_data = np.loadtxt("daily_sales.csv", delimiter=",", skiprows=1, ndmin=2)
-    price_data = np.loadtxt("product_prices.csv", delimiter=",", skiprows=1, ndmin=2)
-    units = sales_data[:, 1:]
-    prices = price_data.ravel()
-    revenue = units * prices
-    print(revenue.sum(axis=1))
-    print(revenue.sum(axis=0))
-    print(revenue.sum())
-else:
-    print("Upload daily_sales.csv and product_prices.csv.")
+sales_data = np.loadtxt("daily_sales.csv", delimiter=",", skiprows=1, dtype=int, ndmin=2)
+price_data = np.loadtxt("product_prices.csv", delimiter=",", skiprows=1, dtype=int, ndmin=2)
+units = sales_data[:, 1:]
+prices = price_data.ravel()
+revenue = units * prices
+print(revenue.sum(axis=1))
+print(revenue.sum(axis=0))
+print(revenue.sum())
 ```
 
-**Output (original CSV needed)**
+**Output**
 
 ```text
-Upload daily_sales.csv and product_prices.csv.
+[1830 2220 1815 2550 3100 1920 2580]
+[8400 2325 2840 2450]
+16015
 ```
 
 ### Lab C: Temperature (p.28)
-চারটি 6-hour block, 24 total. PDF-এ সব 24 temperatures দেখা যাচ্ছে; CSV পেলে load করবে, না হলে সেই exact slide values ব্যবহার করবে। hours 0–23।
+চারটি 6-hour block, 24 total. CSV থেকে 24 temperatures load করা হয়েছে। hours 0–23।
 `blocks.mean(axis=1)` 4টি block average; `temps.mean()` full-day average; Boolean mask দিয়ে max temperature-এর সব hour।
 
 **Code**
 
 ```python
-if Path("hourly_temperature.csv").exists():
-    temp_data = np.loadtxt("hourly_temperature.csv", delimiter=",", skiprows=1, dtype=int, ndmin=2)
-else:
-    # All 24 temperature values are shown on PDF p.28; hours 0–23.
-    temp_data = np.column_stack([np.arange(24), [
-        24,23,23,22,22,23, 24,26,28,30,31,32,
-        33,34,34,33,32,31, 29,28,27,26,25,24]])
+temp_data = np.loadtxt("hourly_temperature.csv", delimiter=",", skiprows=1, dtype=int, ndmin=2)
 hours = temp_data[:, 0]
 temps = temp_data[:, 1]
 blocks = temps.reshape(4, 6)
@@ -798,7 +811,7 @@ plt.show()
 ---
 
 ## 09. Practice
-Try first, then check. Exact student and sales outputs need original CSV.
+Try first, then check. নিচের সব outputs original CSV দিয়ে যাচাই করা।
 
 | Task | Think before running |
 |---|---|
@@ -815,31 +828,29 @@ Try first, then check. Exact student and sales outputs need original CSV.
 
 ```python
 print(np.full((3, 4), 5))
-if Path("student_scores.csv").exists():
-    print(scores[-2:])
-    print(np.count_nonzero(scores[:, 1] >= 80))
-    print(subjects[subject_avg.argmax()])
-    centered = scores - scores.mean(0)
-    print(centered.mean(0))
-else:
-    print("Student data-dependent outputs: see expected results below.")
-if Path("daily_sales.csv").exists() and Path("product_prices.csv").exists():
-    print((units * (prices*1.10)).sum())
-else:
-    print("Sales data needed for the actual 10% price-rise result.")
+print(scores[-2:])
+print(np.count_nonzero(scores[:, 1] >= 80))
+print(subjects[subject_avg.argmax()])
+print((units * (prices*1.10)).sum())
+centered = scores - scores.mean(0)
+print(centered.mean(0))
 ```
 
-**Output (original CSV needed)**
+**Output**
 
 ```text
 [[5 5 5 5]
  [5 5 5 5]
  [5 5 5 5]]
-Student data-dependent outputs: see expected results below.
-Sales data needed for the actual 10% price-rise result.
+[[96 94 92]
+ [82 76 89]]
+4
+Statistics
+17616.5
+[0. 0. 0.]
 ```
 
-**PDF expected:** last two scores [[96,94,92],[82,76,89]]; count 4; highest subject Statistics; new weekly revenue 17,616.5 BDT; centered means approximately [0,0,0] (floating-point residual possible).
+**Verified results:** last two scores [[96,94,92],[82,76,89]]; count 4; highest subject Statistics; new weekly revenue 17,616.5 BDT; centered means approximately [0,0,0] (floating-point residual possible).
   
 Practice Q6 and Q7: নিজের prediction লিখে run করো। Q6 shape (5,3), each integer 50–100 inclusive; Q7 shape (6,4)।
 

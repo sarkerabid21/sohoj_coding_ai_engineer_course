@@ -1,0 +1,4 @@
+order_id,date,product_id,city,qty,price,payment
+2001,2026-02-01,P01,Dhaka,3.0,120,Cash
+2002,2026-02-01,P02,Sylhet,5.0,40,Card
+2003,2026-02-02,P03,Chattogram,2.0,150,Mobile

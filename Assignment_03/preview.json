@@ -1,0 +1,1 @@
+[{"order_id":2001,"date":"2026-02-01","product_id":"P01","city":"Dhaka","qty":3.0,"price":120,"payment":"Cash"},{"order_id":2002,"date":"2026-02-01","product_id":"P02","city":"Sylhet","qty":5.0,"price":40,"payment":"Card"},{"order_id":2003,"date":"2026-02-02","product_id":"P03","city":"Chattogram","qty":2.0,"price":150,"payment":"Mobile"}]
